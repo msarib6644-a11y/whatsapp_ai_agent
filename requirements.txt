@@ -1,7 +1,16 @@
 
-fastapi
+fastapi~=0.162.5
 uvicorn[standard]
 sqlalchemy>=2.0
 psycopg[binary]
 pydantic-settings
 python-dotenv
+pwdlib[argon2]~=0.3.1
+PyJWT[crypto]~=2.15.1
+email-validator
+alembic
+pydantic~=2.14.4
+python-multipart
+pypdf
+python-docx
+jinja2

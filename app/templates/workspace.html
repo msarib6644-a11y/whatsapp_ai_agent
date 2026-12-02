@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+{% block title %}Workspace | WhatsApp AI Agent{% endblock %}
+{% block content %}
+
+<header class="top-header">
+    <div>
+        <h1>WhatsApp AI Agent</h1>
+        <p id="welcomeText">Loading workspace...</p>
+    </div>
+    <button id="logoutButton" class="btn btn-outline">
+        Logout
+    </button>
+</header>
+
+<main class="content-wrapper">
+    <div id="notification" class="notification"
+         role="status"></div>
+    <!-- PLATFORM ADMIN WORKSPACE -->
+    <section id="platformWorkspace" hidden>
+        <div class="section-heading">
+            <h2>Platform Administration</h2>
+            <p>Manage businesses and administrator accounts.</p>
+        </div>
+        <div class="forms-grid">
+            <!-- CREATE TENANT -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Create Business</h3>
+                </div>
+
+                <form id="tenantForm">
+
+                    <div class="form-group">
+                        <label>Business Name</label>
+                        <input type="text" name="name"
+                               minlength="2"
+                               maxlength="150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Business Slug</label>
+                        <input type="text" name="slug"
+                               minlength="2"
+                               maxlength="150"
+                               placeholder="quickride-rentals"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Support Email</label>
+                        <input type="email" name="support_email"
+                               maxlength="255">
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-full">
+                        Create Business
+                    </button>
+
+                </form>
+            </div>
+
+            <!-- CREATE BUSINESS ADMIN -->
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Create Business Admin</h3>
+                </div>
+
+                <form id="adminForm">
+
+                    <div class="form-group">
+                        <label>Select Business</label>
+                        <select name="tenant_id"
+                                id="tenantSelect"
+                                required>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name"
+                               minlength="2"
+                               maxlength="150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password"
+                               minlength="8"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-full">
+                        Create Administrator
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+
+        <!-- TENANTS TABLE -->
+
+        <div class="panel sources-panel">
+
+            <div class="sources-heading">
+                <h2>Registered Businesses</h2>
+                <button id="refreshTenants"
+                        class="btn btn-outline">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Business Name</th>
+                            <th>Slug</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tenantsTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- BUSINESS ADMIN WORKSPACE -->
+
+    <section id="businessWorkspace" hidden>
+
+        <div class="section-heading">
+            <h2>Business Administration</h2>
+            <p>Manage your business and support agents.</p>
+        </div>
+
+        <div class="forms-grid">
+
+            <!-- BUSINESS PROFILE -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Business Profile</h3>
+                </div>
+
+                <form id="businessForm">
+
+                    <div class="form-group">
+                        <label>Business Name</label>
+                        <input type="text" name="name"
+                               minlength="2"
+                               maxlength="150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Support Email</label>
+                        <input type="email"
+                               name="support_email"
+                               maxlength="255">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone"
+                               maxlength="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Website URL</label>
+                        <input type="url" name="website_url"
+                               maxlength="255">
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-full">
+                        Update Business
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- CREATE AGENT -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Create Support Agent</h3>
+                </div>
+
+                <form id="agentForm">
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name"
+                               minlength="2"
+                               maxlength="150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password"
+                               minlength="8"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-full">
+                        Create Agent
+                    </button>
+
+                </form>
+            </div>
+
+            <!-- KNOWLEDGE BASE -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Knowledge Base</h3>
+                </div>
+
+                <p>Manage documents, FAQs and website sources
+                   for your AI assistant.</p>
+
+                <br>
+
+                <a href="/knowledge"
+                   class="btn btn-primary">
+                    Manage Knowledge Base
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- USER MANAGEMENT -->
+
+    <section id="usersWorkspace" hidden>
+
+        <br>
+
+        <div class="panel sources-panel">
+
+            <div class="sources-heading">
+                <h2>User Management</h2>
+
+                <button id="refreshUsers"
+                        class="btn btn-outline">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Tenant ID</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTable"></tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SUPPORT AGENT WORKSPACE -->
+
+    <section id="agentWorkspace" hidden>
+
+        <div class="panel">
+            <h2>Support Agent Workspace</h2>
+            <br>
+            <p>You have successfully logged in as a support agent.</p>
+            <p>Customer conversation management will be available
+               in a future phase.</p>
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', path='js/workspace.js') }}">
+</script>
+
+{% endblock %}

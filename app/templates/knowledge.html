@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+{% block title %}Knowledge Base | WhatsApp AI Agent{% endblock %}
+{% block content %}
+<div class="dashboard-layout">
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">WA</div>
+            <div>
+                <h2>WA Agent</h2>
+                <small>Business Platform</small>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">WORKSPACE</p>
+            <a href="/workspace" class="menu-item">
+                <span>⌂</span>
+                Dashboard
+            </a>
+            <a href="/knowledge" class="menu-item active">
+                <span>▤</span>
+                Knowledge Base
+            </a>
+            <a href="#" class="menu-item disabled">
+                <span>◉</span>
+                Conversations
+                <small>Coming soon</small>
+            </a>
+            <a href="#" class="menu-item disabled">
+                <span>♙</span>
+                Customers
+                <small>Coming soon</small>
+            </a>
+            <p class="menu-label">MANAGEMENT</p>
+            <a href="#" class="menu-item disabled">
+                <span>⚙</span>
+                Settings
+                <small>Coming soon</small>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">BA</div>
+            <div class="user-details">
+                <strong id="userName">Business Admin</strong>
+                <small id="userEmail">Loading...</small>
+            </div>
+            <button id="logoutButton"
+                    class="logout-button"
+                    title="Logout">
+                ↪
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <div>
+                <h1>Knowledge Base</h1>
+                <p>
+                    Manage documents, FAQs and website sources
+                    for your AI assistant.
+                </p>
+            </div>
+            <div class="header-right">
+                <span class="status-indicator">
+                    ● System Active
+                </span>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="content-wrapper">
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">▤</div>
+                    <div>
+                        <p>Total Sources</p>
+                        <h2 id="totalSources">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">▣</div>
+                    <div>
+                        <p>Documents</p>
+                        <h2 id="totalDocuments">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">?</div>
+                    <div>
+                        <p>FAQs</p>
+                        <h2 id="totalFaqs">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">◎</div>
+                    <div>
+                        <p>Websites</p>
+                        <h2 id="totalWebsites">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTIFICATION -->
+            <div id="notification" class="notification"></div>
+
+            <!-- ADD KNOWLEDGE SOURCES -->
+
+            <div class="section-heading">
+                <div>
+                    <h2>Add Knowledge Sources</h2>
+                    <p>
+                        Add information that your AI assistant
+                        will use in future retrieval workflows.
+                    </p>
+                </div>
+            </div>
+            <div class="forms-grid">
+                <!-- DOCUMENT UPLOAD -->
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon blue">▤</div>
+                        <div>
+                            <h3>Upload Documents</h3>
+                            <p>PDF, TXT and DOCX files</p>
+                        </div>
+                    </div>
+
+
+                    <form id="documentForm">
+                        <div class="form-group">
+                            <label>Document Title</label>
+                            <input
+                                type="text"
+                                name="title"
+                                placeholder="Company Profile"
+                                maxlength="255"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label>Select Document</label>
+                            <input
+                                type="file"
+                                name="file"
+                                id="documentFile"
+                                accept=".pdf,.txt,.docx"
+                                required
+                            >
+                            <small class="input-help">
+                                Maximum file size: 10 MB
+                            </small>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary btn-full">
+                            Upload Document
+                        </button>
+                    </form>
+                </div>
+
+                <!-- FAQ FORM -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon orange">?</div>
+                        <div>
+                            <h3>Add Manual FAQ</h3>
+                            <p>Create question and answer pairs</p>
+                        </div>
+                    </div>
+
+                    <form id="faqForm">
+                        <div class="form-group">
+                            <label>Question</label>
+                            <textarea
+                                name="question"
+                                rows="3"
+                                maxlength="1000"
+                                placeholder="What are your business hours?"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Answer</label>
+                            <textarea
+                                name="answer"
+                                rows="4"
+                                maxlength="10000"
+                                placeholder="We are open from 9 AM to 6 PM."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary btn-full">
+
+                            Save FAQ
+                        </button>
+                    </form>
+                </div>
+                <!-- WEBSITE FORM -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon purple">◎</div>
+                        <div>
+                            <h3>Add Website</h3>
+                            <p>Register your company website URL</p>
+                        </div>
+                    </div>
+
+                    <form id="websiteForm">
+                        <div class="form-group">
+                            <label>Website Title</label>
+                            <input
+                                type="text"
+                                name="title"
+                                maxlength="255"
+                                placeholder="Company Website"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+                            <label>Website URL</label>
+                            <input
+                                type="url"
+                                name="url"
+                                placeholder="https://example.com"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary btn-full">
+                            Save Website
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- KNOWLEDGE SOURCES TABLE -->
+
+            <div class="panel sources-panel">
+
+                <div class="sources-heading">
+                    <div>
+                        <h2>Knowledge Sources</h2>
+                        <p>
+                            All knowledge sources registered
+                            for your business.
+                        </p>
+                    </div>
+                    <button id="refreshButton"
+                            class="btn btn-outline">
+                        ↻ Refresh
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Original File / URL</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sourcesTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    Loading knowledge sources...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- SOURCE DETAIL MODAL -->
+
+<div id="sourceModal" class="modal">
+
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Knowledge Source Details</h2>
+            <button id="closeModal"
+                    class="modal-close">
+                &times;
+            </button>
+        </div>
+        <div id="sourceDetails" class="source-details"></div>
+    </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='js/knowledge.js') }}"></script>
+{% endblock %}
