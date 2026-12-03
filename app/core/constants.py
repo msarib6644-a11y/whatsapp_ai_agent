@@ -1,0 +1,20 @@
+# USER ROLES
+
+ROLE_SUPER_ADMIN = "platform_admin"
+ROLE_BUSINESS_ADMIN = "business_admin"
+ROLE_AGENT = "agent"
+
+# VALID USER ROLES
+
+VALID_ROLES = frozenset({
+    ROLE_SUPER_ADMIN,
+    ROLE_BUSINESS_ADMIN,
+    ROLE_AGENT
+})
+
+# TENANT-SPECIFIC ROLES
+
+TENANT_ROLES = frozenset({
+    ROLE_BUSINESS_ADMIN,
+    ROLE_AGENT
+})
