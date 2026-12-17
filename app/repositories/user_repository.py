@@ -1,3 +1,4 @@
+from app.core.constants import ROLE_AGENT
 from sqlalchemy.orm import Session
 from app.models.user import User
 
@@ -79,3 +80,28 @@ class UserRepository:
         user.is_active = is_active
         self.db.flush()
         return user
+
+    # 8. GET ALL AGENTS WITHIN A TENANT
+    def get_agents_by_tenant_id(
+        self,
+        tenant_id: int
+    ) -> list[User]:
+        return self.db.query(User).filter(
+            User.tenant_id == tenant_id,
+            User.role == ROLE_AGENT
+        ).order_by(
+            User.id.desc()
+        ).all()
+    # 9. GET SPECIFIC AGENT WITHIN A TENANT
+
+    def get_tenant_agent(
+        self,
+        agent_id: int,
+        tenant_id: int
+    ) -> User | None:
+
+        return self.db.query(User).filter(
+            User.id == agent_id,
+            User.tenant_id == tenant_id,
+            User.role == ROLE_AGENT
+        ).first()

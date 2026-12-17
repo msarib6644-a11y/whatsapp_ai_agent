@@ -1,3 +1,6 @@
+from app.api.routes.business_admin.router import (
+    router as business_admin_router
+)
 from app.api.routes.super_admin.router import (
     router as super_admin_router
 )
@@ -20,3 +23,4 @@ api_router.include_router(admin.router)
 api_router.include_router(business.router)
 # KNOWLEDGE BASE MANAGEMENT
 api_router.include_router(knowledge.router)
+api_router.include_router(business_admin_router)
