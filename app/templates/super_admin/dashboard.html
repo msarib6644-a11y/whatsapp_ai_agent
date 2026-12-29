@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block title %}
+Super Admin | WhatsApp AI Agent
+{% endblock %}
+
+{% block content %}
+
+<header class="top-header">
+
+    <div>
+        <h1>Super Admin Dashboard</h1>
+        <p>Welcome, {{ user.full_name }}</p>
+    </div>
+
+    <button id="logoutButton" class="btn btn-outline">
+        Logout
+    </button>
+
+</header>
+
+<main class="content-wrapper">
+
+    <div id="notification"
+         class="notification"
+         role="status"></div>
+
+    <div class="section-heading">
+
+        <h2>Platform Overview</h2>
+
+        <button id="refreshDashboard"
+                class="btn btn-outline">
+            Refresh Dashboard
+        </button>
+
+    </div>
+
+    <div id="dashboardContent"
+         data-user-id="{{ user.id }}"
+         data-role="{{ user.role }}"
+         hidden>
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div>
+                    <p>Total Businesses</p>
+                    <h2 id="total_tenants">—</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>Active Businesses</p>
+                    <h2 id="active_tenants">—</h2>
+                    <p>
+                        Inactive:
+                        <span id="inactive_tenants">—</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>Total Users</p>
+                    <h2 id="total_users">—</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>Active Users</p>
+                    <h2 id="active_users">—</h2>
+                    <p>
+                        Inactive:
+                        <span id="inactive_users">—</span>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BUSINESS MANAGEMENT FORMS -->
+
+        <div class="forms-grid"
+             style="grid-template-columns:
+                    repeat(auto-fit, minmax(min(100%, 320px), 1fr));">
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Create Business</h3>
+                </div>
+
+                <form id="tenantForm" method="post">
+
+                    <div class="form-group">
+                        <label for="tenantName">Business Name</label>
+                        <input id="tenantName"
+                               type="text"
+                               name="name"
+                               minlength="2"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tenantSlug">Business Slug</label>
+                        <input id="tenantSlug"
+                               type="text"
+                               name="slug"
+                               minlength="2"
+                               maxlength="150"
+                               placeholder="quickride-rentals"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supportEmail">Support Email</label>
+                        <input id="supportEmail"
+                               type="email"
+                               name="support_email"
+                               maxlength="255">
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-full">
+                        Create Business
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- CREATE BUSINESS ADMIN -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Create Business Admin</h3>
+                </div>
+
+                <form id="adminForm" method="post">
+
+                    <div class="form-group">
+                        <label for="tenantSelect">Select Business</label>
+
+                        <select name="tenant_id"
+                                id="tenantSelect"
+                                required>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminName">Full Name</label>
+                        <input id="adminName"
+                               type="text"
+                               name="full_name"
+                               minlength="2"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminEmail">Email</label>
+                        <input id="adminEmail"
+                               type="email"
+                               name="email"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input id="adminPassword"
+                               type="password"
+                               name="password"
+                               minlength="8"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-full">
+                        Create Administrator
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- REGISTERED BUSINESSES -->
+
+        <section class="panel sources-panel">
+
+            <div class="sources-heading">
+                <h2>Registered Businesses</h2>
+            </div>
+
+            <div class="table-responsive">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Business Name</th>
+                            <th>Slug</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tenantsTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <br>
+
+        <!-- PLATFORM USERS -->
+
+        <section class="panel sources-panel">
+
+            <div class="sources-heading">
+                <h2>Platform Users</h2>
+            </div>
+
+            <div class="table-responsive">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Tenant ID</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', path='js/shared/dashboard.js') }}">
+</script>
+
+<script src="{{ url_for('static', path='js/super_admin/dashboard.js') }}">
+</script>
+
+{% endblock %}

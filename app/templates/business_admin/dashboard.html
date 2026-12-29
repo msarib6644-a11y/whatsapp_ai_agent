@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}
+Business Admin | WhatsApp AI Agent
+{% endblock %}
+{% block content %}
+<header class="top-header">
+    <div>
+        <h1>Business Admin Dashboard</h1>
+        <p>Welcome, {{ user.full_name }}</p>
+    </div>
+    <button id="logoutButton" class="btn btn-outline">
+        Logout
+    </button>
+</header>
+<main class="content-wrapper">
+    <div id="notification"
+         class="notification"
+         role="status"></div>
+    <div class="section-heading">
+        <h2>Business Overview</h2>
+        <button id="refreshDashboard" class="btn btn-outline">
+            Refresh Dashboard
+        </button>
+    </div>
+    <div id="dashboardContent"
+         data-user-id="{{ user.id }}"
+         data-role="{{ user.role }}"
+         hidden>
+        <!-- DASHBOARD STATISTICS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div>
+                    <p>Total Agents</p>
+                    <h2 id="total_agents">—</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <p>Active Agents</p>
+                    <h2 id="active_agents">—</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <p>Inactive Agents</p>
+                    <h2 id="inactive_agents">—</h2>
+                </div>
+            </div>
+        </div>
+        <div class="forms-grid">
+            <!-- BUSINESS PROFILE -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Business Profile</h3>
+                </div>
+                <form id="businessForm" method="post">
+                    <div class="form-group">
+                        <label for="businessName">Business Name</label>
+                        <input id="businessName"
+                               type="text" name="name"
+                               minlength="2" maxlength="150"
+                               required>
+                    </div>
+                    <div class="form-group">
+                        <label for="supportEmail">Support Email</label>
+                        <input id="supportEmail"
+                               type="email" name="support_email"
+                               maxlength="255">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input id="phone"
+                               type="tel" name="phone"
+                               maxlength="30">
+                    </div>
+                    <div class="form-group">
+                        <label for="website">Website URL</label>
+                        <input id="website"
+                               type="text" name="website_url"
+                               maxlength="255">
+                    </div>
+                    <button type="submit"
+                            class="btn btn-primary btn-full">
+                        Update Business Profile
+                    </button>
+                </form>
+            </div>
+            <!-- CREATE SUPPORT AGENT -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Create Support Agent</h3>
+                </div>
+                <form id="agentForm" method="post">
+                    <div class="form-group">
+                        <label for="agentName">Full Name</label>
+                        <input id="agentName"
+                               type="text" name="full_name"
+                               minlength="2" maxlength="150"
+                               required>
+                    </div>
+                    <div class="form-group">
+                        <label for="agentEmail">Email</label>
+                        <input id="agentEmail"
+                               type="email" name="email"
+                               required>
+                    </div>
+                    <div class="form-group">
+                        <label for="agentPassword">Password</label>
+                        <input id="agentPassword"
+                               type="password" name="password"
+                               minlength="8" maxlength="128"
+                               autocomplete="new-password"
+                               required>
+                    </div>
+                    <button type="submit"
+                            class="btn btn-primary btn-full">
+                        Create Agent
+                    </button>
+                </form>
+            </div>
+            <!-- KNOWLEDGE BASE -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Knowledge Base</h3>
+                </div>
+                <p>Manage documents, FAQs and website sources.</p>
+                <br>
+                <a href="/business-admin/knowledge"
+                   class="btn btn-primary">
+                    Manage Knowledge Base
+                </a>
+            </div>
+        </div>
+        <!-- SUPPORT AGENTS TABLE -->
+        <section class="panel sources-panel">
+            <div class="sources-heading">
+                <h2>Support Agents</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="agentsTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='js/shared/dashboard.js') }}">
+</script>
+<script src="{{ url_for('static', path='js/business_admin/dashboard.js') }}">
+</script>
+{% endblock %}

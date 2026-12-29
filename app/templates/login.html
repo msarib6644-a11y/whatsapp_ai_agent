@@ -1,21 +1,19 @@
 {% extends "base.html" %}
 {% block title %}Login | WhatsApp AI Agent{% endblock %}
 {% block content %}
-
 <div class="auth-container">
     <div class="auth-card">
         <div class="brand">
             <div class="brand-icon">WA</div>
-
             <h1>WhatsApp AI Agent</h1>
-
             <p>Business Knowledge Management</p>
         </div>
         <div class="auth-heading">
             <h2>Welcome Back</h2>
-            <p>Login to manage your business knowledge base.</p>
+            <p>Login to access your dashboard.</p>
         </div>
-        <form id="loginForm">
+        <form id="loginForm" method="post">
+            <!-- EMAIL ADDRESS -->
             <div class="form-group">
                 <label for="email">Email Address</label>
                 <input
@@ -23,9 +21,11 @@
                     id="email"
                     name="email"
                     placeholder="admin@example.com"
+                    autocomplete="username"
                     required
                 >
             </div>
+            <!-- PASSWORD -->
             <div class="form-group">
                 <label for="password">Password</label>
                 <input
@@ -33,13 +33,28 @@
                     id="password"
                     name="password"
                     placeholder="Enter your password"
+                    autocomplete="current-password"
                     required
                 >
+                <button
+                    type="button"
+                    id="togglePassword"
+                    class="btn btn-outline"
+                    aria-controls="password">
+                    Show password
+                </button>
             </div>
-            <div id="loginMessage" class="message"></div>
-            <button type="submit"
-                    id="loginButton"
-                    class="btn btn-primary btn-full">
+            <!-- LOGIN MESSAGE -->
+            <div id="loginMessage"
+                 class="message"
+                 aria-live="polite">
+            </div>
+            <!-- LOGIN BUTTON -->
+            <button
+                type="submit"
+                id="loginButton"
+                class="btn btn-primary btn-full">
+
                 Login to Dashboard
             </button>
         </form>
